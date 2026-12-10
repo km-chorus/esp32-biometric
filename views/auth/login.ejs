@@ -1,0 +1,77 @@
+<%- include('../partials/head', { bodyClass: 'app-auth-body' }) %>
+<div class="auth-split">
+  <%# Left: brand panel. Decorative and informational only; hidden on phones. %>
+  <aside class="auth-aside" aria-label="About this system">
+    <div class="auth-aside-brand">
+      <span class="app-brand-mark auth-aside-mark"><%- icon('fingerprint') %></span>
+      <span><%= appName %></span>
+    </div>
+
+    <div class="auth-aside-body">
+      <h2 class="auth-aside-title">Fingerprint attendance for classes and examinations.</h2>
+      <p class="auth-aside-lead">Students check in with a scan. Staff see every session, device and record in one place.</p>
+
+      <ul class="auth-features">
+        <li>
+          <span class="auth-feature-icon"><%- icon('fingerprint') %></span>
+          <span><strong>Recorded at the scanner</strong>Each check-in is stored the moment a student's fingerprint is matched.</span>
+        </li>
+        <li>
+          <span class="auth-feature-icon"><%- icon('calendar-check') %></span>
+          <span><strong>Sessions and exams</strong>Rosters, late arrivals and absences are worked out for you.</span>
+        </li>
+        <li>
+          <span class="auth-feature-icon"><%- icon('journal-text') %></span>
+          <span><strong>Every change accounted for</strong>Corrections need a reason and are kept in an audit trail.</span>
+        </li>
+      </ul>
+    </div>
+
+    <p class="auth-aside-foot">No fingerprint images are stored: matching happens on the sensor.</p>
+    <%- icon('fingerprint', 'auth-aside-art') %>
+  </aside>
+
+  <%# Right: the form. %>
+  <main class="auth-main" id="main">
+    <div class="auth-form-wrap">
+      <div class="auth-mobile-brand">
+        <span class="app-brand-mark"><%- icon('fingerprint') %></span>
+        <span><%= appName %></span>
+      </div>
+
+      <div class="auth-card">
+        <h1 class="app-auth-title">Sign in</h1>
+        <p class="app-auth-lead">Welcome back. Use your staff account to continue.</p>
+
+        <% if (notice) { %>
+          <div class="alert alert-success" role="status"><%= notice %></div>
+        <% } %>
+        <% if (error) { %>
+          <div class="alert alert-danger" role="alert" id="loginError"><%- icon('exclamation-circle') %><span><%= error %></span></div>
+        <% } %>
+
+        <form method="post" action="/login" novalidate data-submit-once>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="field">
+            <label class="field-label" for="email">Email address</label>
+            <input class="input input-lg" type="email" id="email" name="email" value="<%= email %>"
+                   autocomplete="username" required maxlength="190" autofocus placeholder="name@school.ac"
+                   <% if (error) { %>aria-describedby="loginError" aria-invalid="true"<% } %>>
+          </div>
+          <div class="field">
+            <label class="field-label" for="password">Password</label>
+            <input class="input input-lg" type="password" id="password" name="password"
+                   autocomplete="current-password" required maxlength="200">
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">
+            <span class="spinner" aria-hidden="true" data-submit-spinner hidden></span>
+            Sign in
+          </button>
+        </form>
+
+        <p class="auth-help">Forgotten your password or need an account? Ask an administrator.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<%- include('../partials/foot') %>

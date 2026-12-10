@@ -1,0 +1,16 @@
+<%- include('../partials/head', { bodyClass: 'app-auth-body' }) %>
+<main class="app-auth" id="main">
+  <div class="app-auth-panel app-error-panel">
+    <div class="app-card app-error-card">
+      <span class="app-error-icon"><%- icon(statusCode === 404 ? 'search' : 'exclamation-triangle') %></span>
+      <p class="app-error-code">Error <%= statusCode %></p>
+      <h1 class="app-error-title"><%= title %></h1>
+      <p class="app-error-message"><%= message %></p>
+      <% if (debugDetail) { %>
+        <pre class="app-error-debug"><%= debugDetail %></pre>
+      <% } %>
+      <a class="btn btn-primary" href="/"><%- icon('house') %>Return home</a>
+    </div>
+  </div>
+</main>
+<%- include('../partials/foot') %>

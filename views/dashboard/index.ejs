@@ -1,0 +1,88 @@
+<%- include('../partials/app-start', {
+  pageDescription: 'Today across the school: attendance, sessions and devices.',
+  pageActions: '<span class="app-updated" id="dashboardUpdated" aria-live="polite"></span>' +
+    '<button type="button" class="btn btn-secondary btn-sm" id="dashboardRefresh">' + icon('arrow-clockwise') + 'Refresh</button>'
+}) %>
+
+<noscript>
+  <div class="alert alert-warning">The dashboard needs JavaScript to load its data. Enable JavaScript and reload the page.</div>
+</noscript>
+
+<%#
+  Each panel (data-panel) loads independently from its own API endpoint and
+  shows its own loading, empty and error state, so one failing query never
+  blanks the whole page. See public/js/dashboard.js.
+%>
+<div class="dashboard" id="dashboard">
+
+  <section class="stat-grid" aria-label="Today's figures" data-panel="overview" aria-busy="true">
+    <div class="stat-grid-error" data-panel-error hidden></div>
+    <% [
+      { key: 'students', label: 'Total students', icon: 'people' },
+      { key: 'classes', label: 'Total classes', icon: 'collection' },
+      { key: 'present', label: 'Present today', icon: 'person-check' },
+      { key: 'absent', label: 'Absent today', icon: 'person-x' },
+      { key: 'late', label: 'Late today', icon: 'clock-history' },
+      { key: 'rate', label: 'Attendance rate', icon: 'percent' },
+    ].forEach(function (tile) { %>
+      <div class="app-card app-stat" data-stat="<%= tile.key %>">
+        <div class="app-stat-head">
+          <span class="app-stat-label"><%= tile.label %></span>
+          <span class="app-stat-icon"><%- icon(tile.icon) %></span>
+        </div>
+        <div class="app-stat-value" data-stat-value><span class="skeleton skeleton-lg skeleton-w30"></span></div>
+        <div class="app-stat-detail" data-stat-detail><span class="skeleton skeleton-w70"></span></div>
+      </div>
+    <% }) %>
+  </section>
+
+  <div class="dash-grid">
+    <section class="app-card" aria-labelledby="trendHeading" data-panel="trend" aria-busy="true">
+      <div class="app-card-header app-card-header-wrap">
+        <div>
+          <h2 class="app-card-title" id="trendHeading">Attendance rate by day</h2>
+          <p class="app-card-subtitle" id="trendSubtitle">Present or late, as a share of decided attendance</p>
+        </div>
+        <div class="app-card-tools">
+          <div class="segmented" role="group" aria-label="Date range">
+            <% trendRanges.forEach(function (days) { %>
+              <button type="button" class="segmented-option" data-trend-days="<%= days %>" aria-pressed="<%= days === 14 ? 'true' : 'false' %>"><%= days %> days</button>
+            <% }) %>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-trend-view aria-pressed="false">
+            <%- icon('table') %><span>Table</span>
+          </button>
+        </div>
+      </div>
+      <div class="app-card-body" data-panel-body>
+        <div class="skeleton-chart" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="app-card" aria-labelledby="devicesHeading" data-panel="devices" aria-busy="true">
+      <div class="app-card-header">
+        <h2 class="app-card-title" id="devicesHeading">Devices</h2>
+        <span class="app-card-meta" data-panel-meta></span>
+      </div>
+      <div data-panel-body>
+        <div class="app-card-body skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton-w90"></span><span class="skeleton skeleton-w70"></span><span class="skeleton skeleton-w80"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="app-card" aria-labelledby="recentHeading" data-panel="recent" aria-busy="true">
+    <div class="app-card-header">
+      <h2 class="app-card-title" id="recentHeading">Recent attendance</h2>
+      <span class="app-card-meta" data-panel-meta></span>
+    </div>
+    <div data-panel-body>
+      <div class="app-card-body skeleton-stack" aria-hidden="true">
+        <span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton skeleton-w70"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/app-end') %>

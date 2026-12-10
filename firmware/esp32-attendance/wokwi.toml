@@ -1,0 +1,12 @@
+# Wokwi for VS Code. Build the sketch first (see firmware/README.md):
+#   arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build .
+# then run "Wokwi: Start Simulator" with this folder open.
+#
+# The simulated ESP32 reaches the computer running the simulator at
+# host.wokwi.internal through the Private IoT Gateway bundled with the
+# VS Code extension, so SERVER_BASE_URL in config.h points at
+# http://host.wokwi.internal:3000 (the Express dev server).
+[wokwi]
+version = 1
+firmware = 'build/esp32-attendance.ino.merged.bin'
+elf = 'build/esp32-attendance.ino.elf'

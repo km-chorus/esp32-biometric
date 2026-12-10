@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "Attendance Management System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -20, "left": -200, "attrs": { "color": "blue", "key": "1", "label": "Finger 1" } },
+    { "type": "wokwi-pushbutton", "id": "btn2", "top": 50, "left": -200, "attrs": { "color": "blue", "key": "2", "label": "Finger 2" } },
+    { "type": "wokwi-pushbutton", "id": "btn3", "top": 120, "left": -200, "attrs": { "color": "blue", "key": "3", "label": "Finger 3" } },
+    { "type": "wokwi-pushbutton", "id": "btnNet", "top": 200, "left": -200, "attrs": { "color": "grey", "key": "n", "label": "Wi-Fi outage" } },
+
+    { "type": "wokwi-led", "id": "ledOk", "top": -40, "left": 220, "attrs": { "color": "green", "label": "OK" } },
+    { "type": "wokwi-led", "id": "ledErr", "top": -40, "left": 270, "attrs": { "color": "red", "label": "Error" } },
+    { "type": "wokwi-led", "id": "ledPend", "top": -40, "left": 320, "attrs": { "color": "yellow", "label": "Queued" } },
+    { "type": "wokwi-resistor", "id": "rOk", "top": 60, "left": 200, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rErr", "top": 60, "left": 250, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rPend", "top": 60, "left": 300, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "btn1:1.r", "esp:D32", "blue", [] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [] ],
+    [ "btn2:1.r", "esp:D33", "blue", [] ],
+    [ "btn2:2.l", "esp:GND.2", "black", [] ],
+    [ "btn3:1.r", "esp:D27", "blue", [] ],
+    [ "btn3:2.l", "esp:GND.2", "black", [] ],
+    [ "btnNet:1.r", "esp:D14", "gray", [] ],
+    [ "btnNet:2.l", "esp:GND.2", "black", [] ],
+
+    [ "esp:D25", "rOk:2", "green", [] ],
+    [ "rOk:1", "ledOk:A", "green", [] ],
+    [ "ledOk:C", "esp:GND.1", "black", [] ],
+    [ "esp:D26", "rErr:2", "red", [] ],
+    [ "rErr:1", "ledErr:A", "red", [] ],
+    [ "ledErr:C", "esp:GND.1", "black", [] ],
+    [ "esp:D4", "rPend:2", "gold", [] ],
+    [ "rPend:1", "ledPend:A", "gold", [] ],
+    [ "ledPend:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

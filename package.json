@@ -1,0 +1,46 @@
+{
+  "name": "biometric attendance-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ESP32 fingerprint attendance management system: dashboard, backend API and device integration.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:create": "node src/database/createDatabase.js",
+    "migrate": "node src/database/migrate.js up",
+    "migrate:down": "node src/database/migrate.js down",
+    "migrate:reset": "node src/database/migrate.js reset",
+    "migrate:status": "node src/database/migrate.js status",
+    "create-admin": "node src/scripts/createAdmin.js",
+    "device:register": "node src/scripts/registerDevice.js",
+    "seed:device-demo": "node src/scripts/seedDeviceDemo.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "bootstrap-icons": "^1.13.2",
+    "csrf-sync": "^4.2.1",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "mysql2": "^3.26.5",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  },
+  "overrides": {
+    "express-mysql-session": {
+      "mysql2": "$mysql2"
+    }
+  }
+}

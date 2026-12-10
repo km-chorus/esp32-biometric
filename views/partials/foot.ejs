@@ -1,0 +1,6 @@
+  <script src="/static/js/app.js"></script>
+  <% (typeof pageScripts !== 'undefined' ? pageScripts : []).forEach(function (src) { %>
+  <script src="<%= src %>"></script>
+  <% }) %>
+</body>
+</html>

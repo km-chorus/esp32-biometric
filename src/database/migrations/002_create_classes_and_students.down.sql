@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS student_classes;
+DROP TABLE IF EXISTS students;
+DROP TABLE IF EXISTS classes;

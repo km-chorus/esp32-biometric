@@ -1,0 +1,130 @@
+<%#
+  Opens the signed-in application shell: sidebar, top bar and <main>.
+  Every authenticated page starts with this partial and ends with app-end.
+  Locals: title (required), breadcrumbs (optional [{ label, href? }], current page last),
+          pageDescription (optional), pageActions (optional HTML, trusted).
+%>
+<%- include('head', { bodyClass: 'app-body' }) %>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="app-shell">
+  <aside class="app-sidebar" id="appSidebar" aria-label="Sidebar">
+    <div class="app-sidebar-header">
+      <a class="app-brand" href="/">
+        <span class="app-brand-mark"><%- icon('fingerprint') %></span>
+        <span class="app-brand-name"><%= appName %></span>
+      </a>
+      <button type="button" class="btn-icon app-sidebar-close" data-sidebar-close aria-label="Close navigation">
+        <%- icon('x-lg') %>
+      </button>
+    </div>
+
+    <nav class="app-nav" aria-label="Main navigation">
+      <% navigation.forEach(function (section) { %>
+        <% if (section.heading) { %><p class="app-nav-heading"><%= section.heading %></p><% } %>
+        <ul class="app-nav-list">
+          <% section.items.forEach(function (item) { %>
+            <li>
+              <% if (item.disabled) { %>
+                <span class="app-nav-link is-disabled" aria-disabled="true" title="Available in stage <%= item.stage %>">
+                  <%- icon(item.icon) %>
+                  <span><%= item.label %></span>
+                  <span class="app-nav-soon">Soon</span>
+                </span>
+              <% } else { %>
+                <a class="app-nav-link<%= item.active ? ' is-active' : '' %>" href="<%= item.href %>"<% if (item.active) { %> aria-current="page"<% } %>>
+                  <%- icon(item.icon) %>
+                  <span><%= item.label %></span>
+                </a>
+              <% } %>
+            </li>
+          <% }) %>
+        </ul>
+      <% }) %>
+    </nav>
+
+    <div class="app-sidebar-footer">
+      <% if (simulationEnabled) { %>
+        <span class="app-chip app-chip-warning"><%- icon('cone-striped') %>Simulation enabled</span>
+      <% } else { %>
+        <span class="app-sidebar-note">Times shown in <%= appTimezone %></span>
+      <% } %>
+    </div>
+  </aside>
+  <div class="app-backdrop" data-sidebar-close hidden></div>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button type="button" class="btn-icon app-menu-button" data-sidebar-open aria-controls="appSidebar" aria-expanded="false" aria-label="Open navigation">
+        <%- icon('list') %>
+      </button>
+
+      <div class="app-topbar-heading">
+        <% if (breadcrumbs.length) { %>
+          <nav aria-label="Breadcrumb">
+            <ol class="app-breadcrumbs">
+              <% breadcrumbs.forEach(function (crumb, index) { %>
+                <li>
+                  <% if (index > 0) { %><%- icon('chevron-right', 'app-breadcrumb-sep') %><% } %>
+                  <% if (crumb.href && index < breadcrumbs.length - 1) { %>
+                    <a href="<%= crumb.href %>"><%= crumb.label %></a>
+                  <% } else { %>
+                    <span aria-current="page"><%= crumb.label %></span>
+                  <% } %>
+                </li>
+              <% }) %>
+            </ol>
+          </nav>
+        <% } %>
+        <h1 class="app-page-title"><%= title %></h1>
+      </div>
+
+      <div class="app-topbar-actions">
+        <div class="app-popover">
+          <button type="button" class="btn-icon app-notify-button" data-menu-toggle aria-controls="notificationMenu" aria-expanded="false" aria-label="Notifications">
+            <%- icon('bell') %>
+            <span class="app-notify-count" data-notify-count hidden></span>
+          </button>
+          <div class="app-menu app-notify-menu" id="notificationMenu" hidden>
+            <div class="app-notify-header">
+              <span class="app-notify-heading">Notifications</span>
+              <span class="app-notify-meta" data-notify-meta></span>
+            </div>
+            <div class="app-notify-list" data-notify-list aria-live="polite">
+              <p class="app-notify-empty">Loading…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-user app-popover">
+          <button type="button" class="app-user-button" data-menu-toggle aria-controls="userMenu" aria-expanded="false" aria-haspopup="true">
+            <span class="app-avatar" aria-hidden="true"><%= currentUser.fullName.trim().charAt(0).toUpperCase() %></span>
+            <span class="app-user-text">
+              <span class="app-user-name"><%= currentUser.fullName %></span>
+              <span class="app-user-role"><%= currentUserRoleLabel %></span>
+            </span>
+            <%- icon('chevron-down', 'app-user-chevron') %>
+          </button>
+          <div class="app-menu" id="userMenu" hidden>
+            <div class="app-menu-header">
+              <div class="app-menu-name"><%= currentUser.fullName %></div>
+              <div class="app-menu-email"><%= currentUser.email %></div>
+            </div>
+            <form method="post" action="/logout">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="app-menu-item"><%- icon('box-arrow-right') %>Sign out</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content" id="main" tabindex="-1">
+      <% var hasDescription = typeof pageDescription !== 'undefined' && pageDescription; %>
+      <% var hasActions = typeof pageActions !== 'undefined' && pageActions; %>
+      <% if (hasDescription || hasActions) { %>
+        <div class="app-page-header">
+          <p class="app-page-description"><%= hasDescription ? pageDescription : '' %></p>
+          <% if (hasActions) { %><div class="app-page-actions"><%- pageActions %></div><% } %>
+        </div>
+      <% } %>
